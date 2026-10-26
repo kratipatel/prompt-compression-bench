@@ -1,0 +1,13 @@
+llmlingua
+transformers
+torch
+tiktoken
+pypdf
+datasets
+rouge-score
+bert-score
+pandas
+matplotlib
+streamlit
+python-dotenv
+pyyaml

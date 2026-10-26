@@ -1,0 +1,7 @@
+Summarize the following document in 5 to 7 sentences.
+Include key facts, numbers and names.
+
+Document:
+{context}
+
+Summary:

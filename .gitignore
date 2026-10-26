@@ -1,0 +1,7 @@
+.venv/
+.env
+data/raw/
+data/compressed/
+results/*.csv
+__pycache__/
+*.pyc

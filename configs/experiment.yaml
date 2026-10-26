@@ -1,0 +1,10 @@
+seed: 42
+ratios: [1, 2, 3, 5]
+tasks: [qa, summarization]
+max_samples: 100
+model: "FILL_IN_MODEL_NAME"
+temperature: 0
+max_output_tokens: 256
+price_per_1m_input_usd: 0.0
+price_per_1m_output_usd: 0.0
+results_path: "results/results.csv"

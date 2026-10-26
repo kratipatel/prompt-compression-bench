@@ -1,0 +1,9 @@
+You are a careful assistant. Answer the question using only the context.
+If the answer is not in the context, say "not found".
+
+Context:
+{context}
+
+Question: {question}
+
+Answer (short):
