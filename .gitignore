@@ -4,4 +4,9 @@ data/raw/
 data/compressed/
 results/*.csv
 __pycache__/
-*.pyc
+*.pycsample.txt
+sample.log
+
+data/
+sample.txt
+sample.log
