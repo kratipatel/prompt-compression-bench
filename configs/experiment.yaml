@@ -2,9 +2,17 @@ seed: 42
 ratios: [1, 2, 3, 5]
 tasks: [qa, summarization]
 max_samples: 100
-model: "FILL_IN_MODEL_NAME"
+model: "gemini-3.5-flash-lite"   # free tier; must match a model listed as free in your AI Studio
 temperature: 0
 max_output_tokens: 256
 price_per_1m_input_usd: 0.0
 price_per_1m_output_usd: 0.0
 results_path: "results/results.csv"
+
+# --- Person 3 additions ---
+request_timeout_s: 60
+llm_max_retries: 6
+llm_backoff_base_s: 2.0
+llm_min_interval_s: 4.0      # min seconds between requests (~15 RPM) to stay under free-tier limits; lower it if your quota allows
+bertscore_model: "roberta-large"
+compression_cutoff: 0.05   # max relative drop vs 1x for the "useful limit" rule

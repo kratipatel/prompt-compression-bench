@@ -11,3 +11,6 @@ matplotlib
 streamlit
 python-dotenv
 pyyaml
+openai
+numpy
+pytest

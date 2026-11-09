@@ -1,12 +1,9 @@
 .venv/
 .env
-data/raw/
-data/compressed/
+data/
 results/*.csv
 __pycache__/
-*.pycsample.txt
-sample.log
-
-data/
+*.pyc
 sample.txt
 sample.log
+data_cache.zip
