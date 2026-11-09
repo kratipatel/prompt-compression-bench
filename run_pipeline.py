@@ -60,18 +60,24 @@ def main():
 
             for ratio in cfg["ratios"]:
                 cache = {r["id"]: r for r in load_jsonl(
-                    f"data/compressed/{task}_{ratio}x.jsonl")}
+                    f"data/compressed/{task}_{ratio}.jsonl")}
                 for rec in records:
                     if (rec["id"], task, str(ratio)) in done:
                         continue
                     try:
-                        if ratio == 1:
+                        # Always prefer the pre-computed cache (Person 2), including 1x,
+                        # so token counts use the same tokenizer at every ratio.
+                        info = cache.get(rec["id"])
+                        if info is None:
+                            if ratio != 1:
+                                # Never compress live here: it would silently use a
+                                # different compressor and corrupt the comparison.
+                                raise RuntimeError(
+                                    f"no cached compression for {rec['id']} at {ratio}x "
+                                    f"(expected data/compressed/{task}_{ratio}.jsonl)")
                             n = count_tokens(rec["context"])
                             info = {"text": rec["context"], "orig_tokens": n,
                                     "comp_tokens": n, "time_s": 0.0}
-                        else:
-                            info = cache.get(rec["id"]) or compress(
-                                rec["context"], 1 / ratio)
                         prompt = template.format(
                             context=info["text"],
                             question=rec.get("question", ""))

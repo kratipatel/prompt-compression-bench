@@ -1,9 +1,11 @@
 You are a careful assistant. Answer the question using only the context.
-If the answer is not in the context, say "not found".
+Reply with just the answer: a short phrase or one short sentence, with no preamble and no explanation.
+For yes/no questions reply "yes" or "no".
+If the answer is not in the context, reply exactly: not found
 
 Context:
 {context}
 
 Question: {question}
 
-Answer (short):
+Answer:
